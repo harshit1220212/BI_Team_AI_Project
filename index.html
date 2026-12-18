@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111318">
+    <meta name="description" content="A thoughtful AI assistant powered by Qwen.">
+    <title>BI Team AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+            <div class="sidebar-top">
+                <a class="brand" href="#" aria-label="BI Team AI home">
+                    <span class="brand-mark">
+                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor" opacity=".14"/><path d="M8 16a8 8 0 1 1 15.1 3.7L26 23l-5.7-1.8A8 8 0 0 1 8 16Z" stroke="currentColor" stroke-width="2"/><path d="M13 16h6M16 13v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </span>
+                    <span class="brand-name">BI Team <span>AI</span></span>
+                </a>
+                <button class="icon-button collapse-button" id="collapse-sidebar" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+                </button>
+            </div>
+            <button class="new-chat-button" id="new-chat" type="button">
+                <span class="button-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+                <span>New chat</span>
+                <kbd>⌘ K</kbd>
+            </button>
+            <div class="history-section">
+                <div class="section-label">Your chats</div>
+                <nav class="chat-list" id="chat-list" aria-label="Chat history"></nav>
+            </div>
+            <div class="sidebar-bottom">
+                <div class="model-badge"><span class="status-dot"></span><span>Qwen3:8b</span><span class="model-status">Ready</span></div>
+                <button class="settings-button" id="settings-button" type="button">
+                    <span class="settings-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg></span>
+                    <span>Settings</span>
+                    <svg class="settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <div class="user-profile"><div class="profile-avatar">H</div><div class="profile-copy"><strong>Personal workspace</strong><span>Local session</span></div><span class="profile-more">···</span></div>
+            </div>
+        </aside>
+        <button class="sidebar-backdrop" id="sidebar-backdrop" aria-label="Close navigation" type="button"></button>
+        <main class="main-panel">
+            <header class="topbar">
+                <button class="icon-button mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+                <div class="mobile-brand"><span class="mini-brand-mark">✦</span> BI Team AI</div>
+                <div class="topbar-title" id="conversation-title">New chat</div>
+                <div class="topbar-actions">
+                    <button class="clear-button" id="clear-chat" type="button" title="Clear conversation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg><span>Clear chat</span></button>
+                </div>
+            </header>
+            <section class="message-area" id="message-area" aria-live="polite">
+                <div class="welcome" id="welcome">
+                    <div class="welcome-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 16a8 8 0 1 1 15.1 3.7L26 23l-5.7-1.8A8 8 0 0 1 8 16Z" stroke="currentColor" stroke-width="1.7"/><path d="M13 16h6M16 13v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+                    <p class="eyebrow">BI TEAM AI - INTERNAL ASSISTANT</p>
+                    <h1>How can I help you today?</h1>
+                    <p class="welcome-subtitle">Ask anything. Let’s explore ideas together.</p>
+                    <div class="suggestions" aria-label="Suggestions">
+                        <button class="suggestion" type="button" data-prompt="Help me brainstorm ideas for a project">✧ <span>Brainstorm ideas</span></button>
+                        <button class="suggestion" type="button" data-prompt="Explain a complex topic in simple terms">◇ <span>Explain a topic</span></button>
+                        <button class="suggestion" type="button" data-prompt="Help me write and improve some code">⌘ <span>Write some code</span></button>
+                    </div>
+                </div>
+                <div class="messages" id="messages"></div>
+            </section>
+            <footer class="composer-area">
+                <form class="composer" id="composer">
+                    <textarea id="message-input" rows="1" placeholder="Message BI Team AI..." aria-label="Message BI Team AI"></textarea>
+                    <div class="composer-footer">
+                        <div class="composer-hint"><span class="hint-dot"></span> Qwen3:8b <span class="hint-separator">·</span> Responses may be inaccurate</div>
+                        <div class="composer-tools">
+                            <span class="keyboard-hint"><kbd>Shift</kbd> + <kbd>Enter</kbd> for new line</span>
+                            <button class="send-button" id="send-button" type="submit" aria-label="Send message" title="Send message">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                <p class="disclaimer">Conversations are securely stored for your account.</p>
+            </footer>
+        </main>
+    </div>
+    <dialog class="settings-dialog" id="endpoint-dialog">
+        <form id="endpoint-form">
+            <div class="dialog-header"><div><p class="eyebrow">CONFIGURATION</p><h2>API settings</h2></div><button class="icon-button" id="close-settings" type="button" aria-label="Close settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
+            <label for="endpoint-input">Chat API endpoint</label>
+            <input id="endpoint-input" type="url" required placeholder="http://localhost:11434/api/chat" autocomplete="url">
+            <p class="field-help">Use the address of your existing chat API. It must allow requests from this site.</p>
+            <p class="field-error" id="endpoint-error" role="alert"></p>
+            <div class="dialog-actions"><button class="secondary-button" type="button" onclick="document.querySelector('#endpoint-dialog').close()">Cancel</button><button class="primary-button" type="submit">Save endpoint</button></div>
+        </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+        document.querySelectorAll(".suggestion").forEach((button) => {
+            button.addEventListener("click", () => {
+                const input = document.querySelector("#message-input");
+                input.value = button.dataset.prompt;
+                input.dispatchEvent(new Event("input", { bubbles: true }));
+                document.querySelector("#composer").requestSubmit();
+            });
+        });
+        document.addEventListener("keydown", (event) => {
+            if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+                event.preventDefault();
+                document.querySelector("#new-chat").click();
+            }
+        });
+    </script>
+</body>
+</html>
